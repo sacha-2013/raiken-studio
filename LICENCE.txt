@@ -1,0 +1,3 @@
+Corps, morphologies, expressions et zones de peau : MakeHuman / MPFB (makehumancommunity.org), CC0 1.0.
+Animations : Quaternius, « Universal Animation Library », CC0 1.0.
+Images de peau, sourcils, barbe et tissu : fabriquées par le code (dossier fabrication).

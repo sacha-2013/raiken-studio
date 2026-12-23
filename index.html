@@ -1,3 +1,43 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Raiken Studio, studio indépendant de création de jeux vidéo."><title>Raiken Studio</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10141e;color:#eef2ff;font:16px system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:#a7c7ff}h1{font-size:clamp(36px,7vw,72px);margin-bottom:12px}.hero{padding:48px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}article{background:#1b2333;border:1px solid #35435b;border-radius:12px;padding:24px}small{color:#b4c3db}footer{color:#b4c3db;border-top:1px solid #35435b}</style></head><body><header><strong>RAIKEN STUDIO</strong><nav><a href="#outils">Créateur de PNJ</a></nav></header><main><section class="hero" id="accueil"><small>STUDIO INDÉPENDANT</small><h1>Raiken Studio</h1><p>Espace de test du créateur de personnages 3D.</p></section><section id="outils"><h2>Créateur de PNJ</h2><article><p>Outil de création de personnages 3D.</p><small>Version de test en préparation.</small></article></section></main><footer>© 2026 Raiken Studio. Tous droits réservés.</footer></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Créateur de PNJ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238a63f2'/><circle cx='16' cy='12' r='6' fill='%23ffd9b8'/><path d='M5 30c0-8 5-11 11-11s11 3 11 11z' fill='%23ffc83d'/></svg>">
+<link rel="stylesheet" href="style.css?v=25">
+</head>
+<body>
+<div id="vue"></div>
+<header id="haut">
+  <button id="nom" title="Changer le nom"></button>
+  <span class="grp"><button id="annuler" class="ic" title="Annuler (Ctrl+Z)" aria-label="Annuler"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="retablir" class="ic" title="Rétablir (Ctrl+Y)" aria-label="Rétablir"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button></span>
+  <button id="aide" title="Comment ça marche ?" aria-label="Aide">?</button>
+  <button id="hasard" class="ic" title="Quelqu'un au hasard" aria-label="Quelqu'un au hasard"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 8.500v.01M15.500 15.500v.01M12 12v.01M15.500 8.500v.01M8.500 15.500v.01" stroke-width="3"/></svg></button>
+  <span class="grp" id="vues"><button data-v="corps">Corps</button><button data-v="visage">Visage</button></span>
+</header>
+<div id="bulle" role="status" aria-live="polite"></div>
+<section id="panneau"><div id="contenu"></div></section>
+<nav id="onglets"></nav>
+<aside id="guide" hidden></aside>
+<canvas id="fete"></canvas>
+<div id="fond" hidden><div id="boite" role="dialog" aria-modal="true"></div></div>
+<input type="file" id="fichier" hidden>
+<div id="attente">Chargement…</div>
+<script>addEventListener("error",e=>{const a=document.getElementById("attente");if(a&&a.textContent.startsWith("Charg"))a.textContent="Erreur : "+(e.message||"fichier manquant")})</script>
+<script src="outil.js?v=25"></script>
+<script src="pilotage01.js"></script>
+<script src="pilotage02.js"></script>
+<script src="pilotage02_ameliore.js"></script>
+<script src="pilotage03.js"></script>
+<script src="pilotage03_ameliore.js"></script>
+<script src="pilotage04.js"></script>
+<script src="pilotage04_ameliore.js"></script>
+<script src="pilotage05.js"></script>
+<script src="pilotage06.js"></script>
+<script src="pilotage06_ameliore.js"></script>
+<script src="pilotage07.js"></script>
+<script src="pilotage07_ameliore.js"></script>
+<script src="pilotage07_ameliore2.js"></script>
+</body>
+</html>
