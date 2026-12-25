@@ -1,7 +1,15 @@
-# Assassin Arcade : compte rendu V0.47 (25/12), étape 1 : l'IA
+# Assassin Arcade : compte rendu V0.48 (25/12), étape 1 : l'IA + la prise
 
-**Fichier :** `Assassin_Arcade_V47_Jusquau_bout.html` = `raiken-studio/assassin-arcade/index.html` (code lisible). ChatGPT doit repartir de CE fichier.
+**Fichier :** `Assassin_Arcade_V48_Prise.html` = `raiken-studio/assassin-arcade/index.html` (code lisible). ChatGPT doit repartir de CE fichier.
 **Jouer :** https://sacha-2013.github.io/raiken-studio/assassin-arcade/
+
+## V0.48 : la prise (bloc « LA PRISE » dans jeu.js)
+Son retour : on ne pouvait pas prendre les ennemis pour les jeter ou s'en servir de bouclier.
+- **Cause** : attraper ne marchait que pendant la demi-seconde où l'ennemi est sonné, alors que le coup l'éloignait ; et jeter était bloqué dès qu'un autre ennemi attaquait.
+- **Attraper** : E / bouton orange, tout ennemi à moins de 2,1 m devant soi. S'il est en train de frapper, l'appui est gardé 0,6 s. Costaud : sonné, au sol ou sous 50 % de vie. Chef : à genoux, au sol ou sous 35 %.
+- **Tenir** : bras posés sur lui, il prend les balles à ta place (sauf débordement de côté ou de dos). **Jeter** : clic gauche / bouton Attaque (devient « Jeter »), il renverse ceux qu'il touche.
+- Fonctions : `PRISE`, `prenable`, `ennemiAPrendre`, `majEnviePrise`, `brasTenir`, `majVols`.
+- Tests : attraper, bouclier contre 3 balles, jeter sur un ami qui attaque, costaud et chef, bouton de téléphone (écran simulé, 4 essais sur 4). PAS testé : vrai téléphone, bouclier contre les coups de poing, jeter contre un mur.
 
 ## Ajouté (bloc « ÉTAPE 1 : L'IA D'ARCADE » dans jeu.js)
 - **Défis** : chaque bande est un événement (`nouveauDefi`, `etatDefi`, `majDefi`) avec identifiant, catégorie, difficulté 1 à 5, participants, état, récompense et retour. États : attente → combat → renfort → gagne. Si tu pars, elle se calme au bout de 12 s. Elle revient 6 minutes après sa défaite.
